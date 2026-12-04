@@ -38,6 +38,10 @@ static bool aguardandoReinicio = false;
 static uint8_t vidas = 3;
 static uint16_t tempo_jogo = 0;
 
+static const uint16_t DURACAO_ALARME_DERROTA_MS = 3000;
+static bool alarmeDerrota = false;
+static uint32_t alarmeDerrotaInicio = 0;
+
 static const __FlashStringHelper *nomeFase(Fase fase) {
   switch (fase) {
     case LABIRINTO: return F("LABIRINTO");
@@ -58,11 +62,11 @@ static uint32_t contagemReferencia = 0;
 static void reiniciarPartida(void) {
   desarmarFio();
   desligarBuzzer();
+  alarmeDerrota = false;
   jogoIniciado = false;
   faseInicializada = false;
   aguardandoReinicio = false;
   contagemAtiva = false;
-
   vidas = 3;
   tempo_jogo = 0;
   indiceFaseAtual = 0;
@@ -101,6 +105,11 @@ static void verificarSerial(void) {
   }
 }
 
+static void iniciarAlarmeDerrota(void) {
+  alarmeDerrota = true;
+  alarmeDerrotaInicio = tempoAtual();
+}
+
 static void finalizarJogo(const char *mensagem) {
   desarmarFio();
   jogoIniciado = false;
@@ -113,6 +122,7 @@ static void finalizarJogo(const char *mensagem) {
 static void explodirPorFio(void) {
   vidas = 0;
   tempo_jogo = 0;
+  iniciarAlarmeDerrota();
   atualizarVidasDisplay(vidas);
   atualizarTempoDisplay(tempo_jogo);
   finalizarJogo("A bomba explodiu! O fio foi puxado.");
@@ -136,6 +146,7 @@ static void iniciarJogo(char dificuldade) {
     return;
   }
   desligarBuzzer();
+  alarmeDerrota = false;
   if (dificuldade == '1') {
     quantidadeFases = 3;
     tempo_jogo = 180;
@@ -176,11 +187,17 @@ void setup() {
 
 void loop() {
   verificarSerial();
-  atualizarAlarmeBuzzer(jogoIniciado && tempo_jogo > 0 && tempo_jogo <= 10);
+
+  if (alarmeDerrota && (tempoAtual() - alarmeDerrotaInicio >= DURACAO_ALARME_DERROTA_MS)) {
+    alarmeDerrota = false;
+  }
+  atualizarAlarmeBuzzer(alarmeDerrota || (jogoIniciado && tempo_jogo > 0 && tempo_jogo <= 10));
+
   if (aguardandoReinicio) {
     if (lerTeclado() != '\0') {
       aguardandoReinicio = false;
       desligarBuzzer();
+      alarmeDerrota = false;
       desligarDisplay();
     }
     return;
@@ -208,6 +225,7 @@ void loop() {
     vidas = 0;
     atualizarVidasDisplay(vidas);
     atualizarTempoDisplay(tempo_jogo);
+    iniciarAlarmeDerrota();
     finalizarJogo("A bomba explodiu! Voce foi derrotado.");
     return;
   }
@@ -288,6 +306,7 @@ void loop() {
 
     if (vidas == 0 || tempo_jogo == 0) {
       atualizarTempoDisplay(0);
+      iniciarAlarmeDerrota();
       finalizarJogo("A bomba explodiu! Voce perdeu o jogo.");
       return;
     }
