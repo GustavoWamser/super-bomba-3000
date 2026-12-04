@@ -276,7 +276,10 @@ void loop() {
       iniciarMemory();
     } else if (faseAtual == REFLEX) {
       iniciarReflex();
+    } else if (faseAtual == QUIZ) {
+      iniciarQuiz();
     }
+      
     faseInicializada = true;
   }
 
