@@ -7,26 +7,6 @@ static const uint8_t PINO_BUZZER = 11;
 static uint16_t ultimoSegundoAvisado = 0;
 volatile bool flag_500ms = false;
 
-// void configurarBuzzer(void) {
-//   pinMode(PINO_BUZZER, OUTPUT);
-//   desligarBuzzer();
-// }
-
-// void avisarTempoBuzzer(uint16_t segundos) {
-//   if (segundos > 0 && segundos <= 10 && segundos != ultimoSegundoAvisado) {
-//     ultimoSegundoAvisado = segundos;
-//     tone(PINO_BUZZER, 2200, 120);
-//   }
-// }
-
-// void tocarAlarmeBuzzer(void) {
-//   tone(PINO_BUZZER, 1000, 3000);
-// }
-
-// void desligarBuzzer(void) {
-//   noTone(PINO_BUZZER);
-//   ultimoSegundoAvisado = 0;
-// }
 ISR(TIMER2_COMPA_vect) {
   static uint16_t contador_ms = 0;
   contador_ms++;
