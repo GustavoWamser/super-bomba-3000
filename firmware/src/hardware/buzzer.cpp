@@ -5,7 +5,7 @@
 
 static const uint8_t PINO_BUZZER = 11;
 static uint16_t ultimoSegundoAvisado = 0;
-static bool flag_500ms = false;
+volatile bool flag_500ms = false;
 
 // void configurarBuzzer(void) {
 //   pinMode(PINO_BUZZER, OUTPUT);

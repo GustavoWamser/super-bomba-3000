@@ -115,7 +115,6 @@ static void explodirPorFio(void) {
   tempo_jogo = 0;
   atualizarVidasDisplay(vidas);
   atualizarTempoDisplay(tempo_jogo);
-  tocarAlarmeBuzzer();
   finalizarJogo("A bomba explodiu! O fio foi puxado.");
 }
 
@@ -177,6 +176,7 @@ void setup() {
 
 void loop() {
   verificarSerial();
+  atualizarAlarmeBuzzer(jogoIniciado && tempo_jogo > 0 && tempo_jogo <= 10);
   if (aguardandoReinicio) {
     if (lerTeclado() != '\0') {
       aguardandoReinicio = false;
@@ -208,7 +208,6 @@ void loop() {
     vidas = 0;
     atualizarVidasDisplay(vidas);
     atualizarTempoDisplay(tempo_jogo);
-    tocarAlarmeBuzzer();
     finalizarJogo("A bomba explodiu! Voce foi derrotado.");
     return;
   }
@@ -223,7 +222,6 @@ void loop() {
     return;
   }
 
-  avisarTempoBuzzer(tempo_jogo);
 
   Fase faseAtual = ordemFases[indiceFaseAtual];
   if (!faseInicializada && (faseAtual == MEMORY || faseAtual == REFLEX)) {
@@ -290,11 +288,9 @@ void loop() {
 
     if (vidas == 0 || tempo_jogo == 0) {
       atualizarTempoDisplay(0);
-      tocarAlarmeBuzzer();
       finalizarJogo("A bomba explodiu! Voce perdeu o jogo.");
       return;
     }
-    avisarTempoBuzzer(tempo_jogo);
   }
 
   if (statusFase == FASE_VENCEU) {
