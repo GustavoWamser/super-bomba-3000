@@ -1,14 +1,24 @@
 #include "fio.h"
+#include "timer.h"
 
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <util/atomic.h>
+#include <stdbool.h>
+#include <stdint.h>
 
 // Fio entre o pino 2 (PD2/INT0) e o GND; a entrada usa pull-up interno.
-static volatile bool fioPuxado = false;
+static volatile bool eventoInterrupcao = false;
+
+static bool verificandoDebounce = false;
+
+static uint32_t inicioDebounce = 0;
+
+static bool fioPuxado = false;
 
 ISR(INT0_vect) {
-  fioPuxado = true;
+  eventoInterrupcao = true;
+  EIMSK &= ~(1 << INT0);
 }
 
 void configurarFio(void) {
@@ -24,6 +34,8 @@ bool armarFio(void) {
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     EIMSK &= ~(1 << INT0);
     fioPuxado = false;
+    eventoInterrupcao = false;
+    verificandoDebounce = false;
     EIFR = (1 << INTF0);
     conectado = !(PIND & (1 << PD2));
     if (conectado) EIMSK |= (1 << INT0);
@@ -32,19 +44,42 @@ bool armarFio(void) {
 }
 
 bool fioFoiPuxado(void) {
-  bool puxado;
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
-    puxado = fioPuxado || (EIFR & (1 << INTF0)) || (PIND & (1 << PD2));
+    if (eventoInterrupcao) {
+      eventoInterrupcao = false;
+      inicioDebounce = tempoAtual();
+      verificandoDebounce = true;
+    }
   }
-  return puxado;
+
+    if (verificandoDebounce) {
+      bool pinoAlto;
+      ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+        EIFR = (1 << INTF0);
+        pinoAlto = (PIND & (1 << PD2)) != 0;
+        if (!pinoAlto) {            // era ruído: fio ainda conectado
+          verificandoDebounce = false;
+          EIMSK |= (1 << INT0);
+        }
+      }
+
+    if (pinoAlto && (tempoAtual() - inicioDebounce >= 30)) {
+      fioPuxado = true;
+      verificandoDebounce = false;
+    }
+  }
+
+  return fioPuxado;
 }
 
 bool desarmarFio(void) {
   bool puxado;
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     EIMSK &= ~(1 << INT0);
-    puxado = fioPuxado || (EIFR & (1 << INTF0)) || (PIND & (1 << PD2));
+    puxado = fioPuxado;
     fioPuxado = false;
+    eventoInterrupcao = false;
+    verificandoDebounce = false;
     EIFR = (1 << INTF0);
   }
   return puxado;
