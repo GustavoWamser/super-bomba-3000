@@ -5,18 +5,10 @@
 #include <util/atomic.h>
 
 static volatile uint32_t milissegundos = 0;
-static volatile bool passou1s = false;
+static uint32_t referenciaSegundos = 0;
 
 ISR(TIMER1_COMPA_vect) {
   milissegundos++;
-
-  static uint16_t contadorSegundos = 0;
-  contadorSegundos++;
-
-  if (contadorSegundos >= 1000) {
-    contadorSegundos = 0;
-    passou1s = true;
-  }
 }
 
 uint32_t tempoAtual(void) {
@@ -37,10 +29,12 @@ void configurarTimer(void) {
   sei();
 }
 
+void iniciarContagemSegundos(void) {
+  referenciaSegundos = tempoAtual();
+}
+
 bool timerPassou1s(void) {
-  cli();
-  bool resultado = passou1s;
-  passou1s = false;
-  sei();
-  return resultado;
+  if (tempoAtual() - referenciaSegundos < 1000) return false;
+  referenciaSegundos += 1000;
+  return true;
 }

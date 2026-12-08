@@ -2,9 +2,13 @@
 #include "menu.h"
 #include "../hardware/lerTeclado.h"
 
-char menu(void) {
-  static bool telaExibida = false;
+static bool telaExibida = false;
 
+void reiniciarMenu(void) {
+  telaExibida = false;
+}
+
+char menu(void) {
   if (!telaExibida) {
     Serial.println();
     Serial.println(F("=== SUPER BOMBA 3000 ==="));

@@ -72,6 +72,7 @@ static void reiniciarPartida(void) {
   indiceFaseAtual = 0;
   apagarTodosLeds();
   desligarDisplay();
+  reiniciarMenu();
 }
 
 static const uint8_t TAM_BUFFER = 8;
@@ -165,6 +166,7 @@ static void iniciarJogo(char dificuldade) {
   jogoIniciado = true;
   faseInicializada = false;
   aguardandoReinicio = false;
+  iniciarContagemSegundos();
   ligarDisplayJogo();
   atualizarVidasDisplay(vidas);
   atualizarTempoDisplay(tempo_jogo);
@@ -280,6 +282,8 @@ void loop() {
       iniciarReflex();
     } else if (faseAtual == QUIZ) {
       iniciarQuiz();
+    } else if (faseAtual == MATH) {
+      iniciarMath();
     }
       
     faseInicializada = true;

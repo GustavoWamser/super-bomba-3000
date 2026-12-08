@@ -2,13 +2,14 @@
 #include "bits.h"
 
 #include <Arduino.h>
+#include <util/atomic.h>
 
 static const uint8_t PINO_BUZZER = 11;
 static uint16_t ultimoSegundoAvisado = 0;
 volatile bool flag_500ms = false;
+static volatile uint16_t contador_ms = 0;
 
 ISR(TIMER2_COMPA_vect) {
-  static uint16_t contador_ms = 0;
   contador_ms++;
 
   if (contador_ms >= 500) {
@@ -31,10 +32,16 @@ TIMSK2 = (1 << OCIE2A); // habilita a interrupcao do timer 2
 }
 
 void desligarBuzzer(void) {
-  TCCR2B = 0; // para o timer
-  TCCR2A = 0; // D11 volta a ser pino comum
-  clr_bit(PORTB, PB3); // coloca o pino D11 em LOW
-  TIMSK2 = 0; // desabilita a interrupcao
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    TCCR2B = 0;
+    TCCR2A = 0;
+    TIMSK2 = 0;
+    TCNT2 = 0;
+    TIFR2 = (1 << OCF2A);
+    contador_ms = 0;
+    flag_500ms = false;
+    clr_bit(PORTB, PB3);
+  }
 }
 
 void atualizarAlarmeBuzzer(bool ativo) {
