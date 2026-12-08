@@ -7,10 +7,12 @@
 static volatile uint32_t milissegundos = 0;
 static uint32_t referenciaSegundos = 0;
 
+// atualiza a contagem de tempo do jogo
 ISR(TIMER1_COMPA_vect) {
   milissegundos++;
 }
 
+// retorna o tempo contado desde o inicio
 uint32_t tempoAtual(void) {
   uint32_t resultado;
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
@@ -19,6 +21,7 @@ uint32_t tempoAtual(void) {
   return resultado;
 }
 
+// configura a contagem de tempo
 void configurarTimer(void) {
   cli();
   TCCR1A = 0;
@@ -29,12 +32,14 @@ void configurarTimer(void) {
   sei();
 }
 
+// marca o inicio da contagem da partida
 void iniciarContagemSegundos(void) {
   referenciaSegundos = tempoAtual();
 }
 
+// verifica se passou mais um segundo da partida
 bool timerPassou1s(void) {
   if (tempoAtual() - referenciaSegundos < 1000) return false;
-  referenciaSegundos += 1000;
+  referenciaSegundos += 1000; // mantem a contagem 
   return true;
 }

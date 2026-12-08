@@ -44,6 +44,7 @@ uint8_t mapaAtual;
 
 static void desenharLabirinto();
 
+// sorteia um labirinto e coloca o jogador no inicio
 void iniciarLabirinto(void) {
   srand(meu_analogRead(0));
   mapaAtual = rand() % 3;
@@ -52,6 +53,7 @@ void iniciarLabirinto(void) {
   desenharLabirinto();
 }
 
+// mostra o labirinto e a posicao do jogador
 static void desenharLabirinto(){
   Serial.println();
   Serial.println();
@@ -69,11 +71,12 @@ static void desenharLabirinto(){
   }
 }
 
+// move o jogador e verifica paredes e saida
 static StatusFase atualizarLabirinto(char Tecla) {
   int8_t proxLinha = jogadorLinha;
   int8_t proxColuna = jogadorColuna;
   
-  switch (Tecla) {
+  switch (Tecla) { // escolhe a direcao sem mover o jogador ainda
   	case '2':
     	proxLinha--;
     	break;
@@ -93,14 +96,14 @@ static StatusFase atualizarLabirinto(char Tecla) {
     default:
     return FASE_RODANDO;
   }
-  if (mapas[mapaAtual][proxLinha][proxColuna] == ' ') {
+  if (mapas[mapaAtual][proxLinha][proxColuna] == ' ') { // caminho livre permite o movimento
   	jogadorLinha = proxLinha;
     jogadorColuna = proxColuna;
     desenharLabirinto();
     return FASE_RODANDO;
   }
   
-  if (mapas[mapaAtual][proxLinha][proxColuna] == 'F') {
+  if (mapas[mapaAtual][proxLinha][proxColuna] == 'F') { // chegar a saida conclui a fase
   	jogadorLinha = proxLinha;
     jogadorColuna = proxColuna;
     desenharLabirinto();
@@ -109,6 +112,7 @@ static StatusFase atualizarLabirinto(char Tecla) {
   return FASE_ERROU;
 }
 
+// recebe os movimentos do jogador no labirinto
 StatusFase labirintoFase() {
   char tecla = lerTeclado();
 

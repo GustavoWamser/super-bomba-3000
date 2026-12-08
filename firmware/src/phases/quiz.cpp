@@ -40,6 +40,7 @@ const struct PerguntaQuiz perguntas[TOTAL_PERGUNTAS] = {
 
 
 
+// aleatoriza as perguntas e prepara a fase
 void iniciarQuiz(void) {
   for (uint8_t i = 0; i < TOTAL_PERGUNTAS; i++) {
     ordem[i] = i;  // 0, 1, 2, ..., 9
@@ -57,13 +58,14 @@ void iniciarQuiz(void) {
 }
 
 
+// mostra as perguntas e confere as respostas
 StatusFase quizFase() {
   if (numero >= PERGUNTAS_POR_RODADA) {
     Serial.println(F("Fase de capitais concluida!"));
     return FASE_VENCEU;
   }
 
-  if (!perguntaExibida) {
+  if (!perguntaExibida) { // mostra outra pergunta depois de um acerto
     indice = ordem[numero];  // pega a proxima da lista embaralhada
     const PerguntaQuiz &pergunta = perguntas[indice];
 
@@ -86,7 +88,7 @@ StatusFase quizFase() {
 
   char resposta = lerTeclado();
 
-  if (resposta < 'A' || resposta > 'D') {
+  if (resposta < 'A' || resposta > 'D') { // espera uma alternativa valida
     return FASE_RODANDO;
   }
 
