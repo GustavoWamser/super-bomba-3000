@@ -1,8 +1,9 @@
 #pragma once
 
 #include <stdint.h>
+#include <stdbool.h>
 
 void configurarBuzzer(void);
-void avisarTempoBuzzer(uint16_t segundos);
+void atualizarAlarmeBuzzer(bool ativo);
 void tocarAlarmeBuzzer(void);
 void desligarBuzzer(void);
