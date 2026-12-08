@@ -231,7 +231,9 @@ void loop() {
   }
 
   if (indiceFaseAtual >= quantidadeFases) {
-    if (desarmarFio()) {
+    ResultadoFio resultadoFio = finalizarMonitoramentoFio();
+    if (resultadoFio == FIO_AGUARDANDO) return;
+    if (resultadoFio == FIO_PUXADO) {
       explodirPorFio();
       return;
     }

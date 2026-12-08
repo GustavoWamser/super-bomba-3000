@@ -2,6 +2,7 @@
 
 #include <avr/interrupt.h>
 #include <avr/io.h>
+#include <util/atomic.h>
 
 static volatile uint32_t milissegundos = 0;
 static volatile bool passou1s = false;
@@ -19,9 +20,10 @@ ISR(TIMER1_COMPA_vect) {
 }
 
 uint32_t tempoAtual(void) {
-  cli();
-  uint32_t resultado = milissegundos;
-  sei();
+  uint32_t resultado;
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    resultado = milissegundos;
+  }
   return resultado;
 }
 

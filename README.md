@@ -109,6 +109,8 @@ Para encerrar a partida e voltar ao menu, envie `r` (ou `R`) pelo Monitor Serial
 
 O fio de segurança usa a interrupção externa **INT0**, no pino D2. Quando o fio é desconectado durante a partida, a interrupção registra o evento e o jogo termina com a explosão da bomba. O **Timer1** também usa uma interrupção periódica para acompanhar o tempo do jogo.
 
+Para filtrar mau contato, a INT0 registra as mudanças do sinal e a remoção é confirmada quando o fio permanece desconectado por 25 ms. Uma abertura mais curta é descartada; na conclusão da última fase, o jogo espera a confirmação de uma abertura em andamento antes de anunciar a vitória.
+
 ## 4. Como compilar e executar
 
 ### Requisitos
