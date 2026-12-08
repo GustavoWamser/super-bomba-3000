@@ -278,6 +278,8 @@ void loop() {
       iniciarReflex();
     } else if (faseAtual == QUIZ) {
       iniciarQuiz();
+    } else if (faseAtual == MATH) {
+      iniciarMath();
     }
       
     faseInicializada = true;
