@@ -307,7 +307,9 @@ void loop() {
     atualizarVidasDisplay(vidas);
     tempo_jogo = tempo_jogo > 10 ? tempo_jogo - 10 : 0;
     atualizarTempoDisplay(tempo_jogo);
-    faseInicializada = false;
+    if (faseAtual != MATH && faseAtual != QUIZ) {
+      faseInicializada = false;
+    }
 
     Serial.print(F("Erro! Vidas restantes: "));
     Serial.println(vidas);
