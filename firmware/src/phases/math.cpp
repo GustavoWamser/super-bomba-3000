@@ -33,17 +33,19 @@ static uint32_t resposta;
 static uint8_t quantidade;
 static bool operacaoExibida;
 
+// sorteia uma operacao ainda nao usada na fase
 static uint8_t sorteiaOperacao(void) {
   uint8_t sorteada;
 
   do {
     sorteada = rand() % TOTAL_OPERACOES;
-  } while (sorteadas[sorteada]);
+  } while (sorteadas[sorteada]); // evita repetir operacoes na fase
 
   sorteadas[sorteada] = 1;
   return sorteada;
 }
 
+// prepara uma nova fase de matematica
 void iniciarMath(void) {
   srand(meu_analogRead(0));
 
@@ -57,12 +59,13 @@ void iniciarMath(void) {
   }
 }
 
+// mostra as operacoes e confere as respostas
 StatusFase mathFase(void) {
   if (acertos >= OPERACOES_POR_FASE) {
     return FASE_VENCEU;
   }
 
-  if (!operacaoExibida) {
+  if (!operacaoExibida) { // mostra uma nova operacao depois de um acerto
     indice = sorteiaOperacao();
 
     Serial.println();
@@ -82,14 +85,14 @@ StatusFase mathFase(void) {
   char tecla = lerTeclado();
 
   if (tecla >= '0' && tecla <= '9' && quantidade < 5) {
-    resposta = resposta * 10 + (tecla - '0');
+    resposta = resposta * 10 + (tecla - '0'); // acrescenta o numero digitado
     quantidade++;
     Serial.print(tecla);
-  } else if (tecla == '*' && quantidade > 0) {
+  } else if (tecla == '*' && quantidade > 0) { // apaga o ultimo numero
     resposta /= 10;
     quantidade--;
     Serial.print(F("\b \b"));
-  } else if (tecla == '#' && quantidade > 0) {
+  } else if (tecla == '#' && quantidade > 0) { // confirma a resposta
     Serial.println();
 
     if (resposta == operacoes[indice].resultado) {

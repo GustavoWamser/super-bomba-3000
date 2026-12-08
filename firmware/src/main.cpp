@@ -42,6 +42,7 @@ static const uint16_t DURACAO_ALARME_DERROTA_MS = 3000;
 static bool alarmeDerrota = false;
 static uint32_t alarmeDerrotaInicio = 0;
 
+// retorna o nome da fase escolhida
 static const __FlashStringHelper *nomeFase(Fase fase) {
   switch (fase) {
     case LABIRINTO: return F("LABIRINTO");
@@ -53,12 +54,13 @@ static const __FlashStringHelper *nomeFase(Fase fase) {
   }
 }
 
-// Contagem regressiva antes de Memory e Reflex
+// contagem regressiva antes de Memory e Reflex
 static const uint8_t SEGUNDOS_CONTAGEM = 5;
 static bool contagemAtiva = false;
 static uint8_t contagemRestante = 0;
 static uint32_t contagemReferencia = 0;
 
+// funcao setar as variaveis para uma nova partida
 static void reiniciarPartida(void) {
   desarmarFio();
   desligarBuzzer();
@@ -77,6 +79,7 @@ static void reiniciarPartida(void) {
 
 static const uint8_t TAM_BUFFER = 8;
 
+// recebe comandos e reinicia o jogo
 static void verificarSerial(void) {
   static char buffer[TAM_BUFFER];
   static uint8_t indice = 0;
@@ -106,11 +109,13 @@ static void verificarSerial(void) {
   }
 }
 
+// emite um som de derrota
 static void iniciarAlarmeDerrota(void) {
   alarmeDerrota = true;
   alarmeDerrotaInicio = tempoAtual();
 }
 
+// encerra a partida e mostra o resultado
 static void finalizarJogo(const char *mensagem) {
   desarmarFio();
   jogoIniciado = false;
@@ -120,6 +125,7 @@ static void finalizarJogo(const char *mensagem) {
   Serial.println(F("Pressione uma tecla para voltar ao menu."));
 }
 
+// encerra a partida quando o fio for retirado
 static void explodirPorFio(void) {
   vidas = 0;
   tempo_jogo = 0;
@@ -129,6 +135,7 @@ static void explodirPorFio(void) {
   finalizarJogo("A bomba explodiu! O fio foi puxado.");
 }
 
+// sorteia a ordem das fases
 static void sortearOrdemFases(void) {
   for (uint8_t i = 0; i < TOTAL_FASES; i++) {
     ordemFases[i] = (Fase)i;
@@ -141,6 +148,7 @@ static void sortearOrdemFases(void) {
   }
 }
 
+// inicia o jogo de acordo com a dificuldade
 static void iniciarJogo(char dificuldade) {
   if (!armarFio()) {
     Serial.println(F("Conecte o fio no pino 2 e escolha a dificuldade novamente."));
@@ -174,6 +182,7 @@ static void iniciarJogo(char dificuldade) {
   
 }
 
+// prepara os componentes antes de comecar
 void setup() {
   Serial.begin(9600);
   configurarTeclado();
@@ -187,6 +196,7 @@ void setup() {
   srand(meu_analogRead(0));
 }
 
+// acompanha a partida e executa cada etapa do jogo
 void loop() {
   verificarSerial();
 
@@ -213,7 +223,7 @@ void loop() {
     return;
   }
 
-  if (fioFoiPuxado()) {
+  if (fioFoiPuxado()) { // verifica o fio antes de continuar a fase
     explodirPorFio();
     return;
   }
@@ -232,7 +242,7 @@ void loop() {
     return;
   }
 
-  if (indiceFaseAtual >= quantidadeFases) {
+  if (indiceFaseAtual >= quantidadeFases) { // verifica o fio antes da vitoria
     ResultadoFio resultadoFio = finalizarMonitoramentoFio();
     if (resultadoFio == FIO_AGUARDANDO) return;
     if (resultadoFio == FIO_PUXADO) {
@@ -246,7 +256,7 @@ void loop() {
 
 
   Fase faseAtual = ordemFases[indiceFaseAtual];
-  if (!faseInicializada && (faseAtual == MEMORY || faseAtual == REFLEX)) {
+  if (!faseInicializada && (faseAtual == MEMORY || faseAtual == REFLEX)) { // prepara o jogador antes das fases com botoes
   uint32_t agora = tempoAtual();
 
   if (!contagemAtiva) {
@@ -302,12 +312,12 @@ void loop() {
     statusFase = reflexFase();
   }
 
-  if (statusFase == FASE_ERROU) {
+  if (statusFase == FASE_ERROU) { // desconta uma vida e tempo
     vidas--;
     atualizarVidasDisplay(vidas);
     tempo_jogo = tempo_jogo > 10 ? tempo_jogo - 10 : 0;
     atualizarTempoDisplay(tempo_jogo);
-    if (faseAtual != MATH && faseAtual != QUIZ) {
+    if (faseAtual != MATH && faseAtual != QUIZ) { // mantem os acertos em matematica e quiz
       faseInicializada = false;
     }
 

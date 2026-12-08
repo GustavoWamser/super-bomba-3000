@@ -2,6 +2,7 @@
 #include <avr/io.h>
 #include "bits.h"
 
+// le o valor recebido na entrada escolhida
 uint16_t meu_analogRead(uint8_t canal) {
   ADMUX = (ADMUX & 0xF0) | canal; // escolhe o pino analogico conectado ao ADC, sem apagar a referência de 5V
   set_bit(ADCSRA, ADSC);
@@ -9,6 +10,7 @@ uint16_t meu_analogRead(uint8_t canal) {
   return ADC;
 }
 
+// prepara as entradas usadas para leitura
 void configurarADC()  {
   set_bit(ADCSRA, ADEN);  // Habilita o ADC
   set_bit(ADCSRA, ADPS2); // Os ADPSn servem para configurar o clock do ADC 

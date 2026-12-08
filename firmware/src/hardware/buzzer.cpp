@@ -9,6 +9,7 @@ static uint16_t ultimoSegundoAvisado = 0;
 volatile bool flag_500ms = false;
 static volatile uint16_t contador_ms = 0;
 
+// marca os intervalos usados pelo aviso sonoro
 ISR(TIMER2_COMPA_vect) {
   contador_ms++;
 
@@ -19,10 +20,12 @@ ISR(TIMER2_COMPA_vect) {
 }
 
 
+// prepara o aviso sonoro para uso
 void configurarBuzzer(void) {
   set_bit(DDRB, PB3);    // D11 (saída do Timer2) como saída           
 }
 
+// prepara o inicio do aviso sonoro
 void tocarAlarmeBuzzer(void) {
 OCR2A = 249; // base de 1ms
 
@@ -31,6 +34,7 @@ TCCR2B = (1 << CS22); // N = 64
 TIMSK2 = (1 << OCIE2A); // habilita a interrupcao do timer 2
 }
 
+// desliga o aviso sonoro e reinicia sua contagem
 void desligarBuzzer(void) {
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     TCCR2B = 0;
@@ -44,6 +48,7 @@ void desligarBuzzer(void) {
   }
 }
 
+// liga ou desliga o aviso conforme o estado do jogo
 void atualizarAlarmeBuzzer(bool ativo) {
   if (!ativo) { // se o alarme deve ficar desligado
     if (tst_bit(TIMSK2, OCIE2A)) { // se a interrupção do Timer2 ainda está ativa
