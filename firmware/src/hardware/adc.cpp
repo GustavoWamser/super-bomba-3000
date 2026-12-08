@@ -12,7 +12,7 @@ uint16_t meu_analogRead(uint8_t canal) {
 void configurarADC()  {
   set_bit(ADCSRA, ADEN);  // Habilita o ADC
   set_bit(ADCSRA, ADPS2); // Os ADPSn servem para configurar o clock do ADC 
-  set_bit(ADCSRA, ADPS1); 
+  set_bit(ADCSRA, ADPS1);
   set_bit(ADCSRA, ADPS0);
   set_bit(DIDR0, ADC0D); // Desliga a leitura digital do pino A0 - só sera usada leitura aleatória analógica
   ADMUX = (1 << REFS0);

@@ -72,6 +72,7 @@ static void reiniciarPartida(void) {
   indiceFaseAtual = 0;
   apagarTodosLeds();
   desligarDisplay();
+  reiniciarMenu();
 }
 
 static const uint8_t TAM_BUFFER = 8;
@@ -165,6 +166,7 @@ static void iniciarJogo(char dificuldade) {
   jogoIniciado = true;
   faseInicializada = false;
   aguardandoReinicio = false;
+  iniciarContagemSegundos();
   ligarDisplayJogo();
   atualizarVidasDisplay(vidas);
   atualizarTempoDisplay(tempo_jogo);
@@ -231,7 +233,9 @@ void loop() {
   }
 
   if (indiceFaseAtual >= quantidadeFases) {
-    if (desarmarFio()) {
+    ResultadoFio resultadoFio = finalizarMonitoramentoFio();
+    if (resultadoFio == FIO_AGUARDANDO) return;
+    if (resultadoFio == FIO_PUXADO) {
       explodirPorFio();
       return;
     }
@@ -303,7 +307,9 @@ void loop() {
     atualizarVidasDisplay(vidas);
     tempo_jogo = tempo_jogo > 10 ? tempo_jogo - 10 : 0;
     atualizarTempoDisplay(tempo_jogo);
-    faseInicializada = false;
+    if (faseAtual != MATH && faseAtual != QUIZ) {
+      faseInicializada = false;
+    }
 
     Serial.print(F("Erro! Vidas restantes: "));
     Serial.println(vidas);
