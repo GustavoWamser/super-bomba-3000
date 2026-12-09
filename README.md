@@ -40,6 +40,7 @@ As fases são sorteadas e aparecem em ordem aleatória. Para vencer, é preciso 
 | LEDs              | LED 2                 | D5              |
 | LEDs              | LED 3                 | D4              |
 | LEDs              | LED 4                 | D3              |
+| Sorteio           | Sem conexão           | A0              |
 | Botões            | ADC1 (quatro botões)  | A1              |
 | Buzzer            | Sinal                 | D11             |
 | Display LCD I²C   | SDA                   | A4              |
@@ -48,6 +49,8 @@ As fases são sorteadas e aparecem em ordem aleatória. Para vencer, é preciso 
 | Fio de segurança  | Outra extremidade     | GND             |
 
 O firmware usa um display LCD I²C de 20 colunas por 4 linhas no endereço `0x27`. Os quatro botões compartilham a entrada A1 por meio de um circuito resistivo; os valores dos resistores e as demais ligações de alimentação não estão especificados no código. Os LEDs também precisam de resistores limitadores de corrente.
+
+O pino **A0** fica sem conexão. O programa lê essa entrada analógica para iniciar o gerador de números usado nos sorteios. Como a entrada está livre, os valores podem variar, mas isso não garante sorteios imprevisíveis.
 
 ## 3. Como jogar
 
@@ -123,6 +126,8 @@ Para encerrar a partida e voltar ao menu, envie `r` (ou `R`) pelo Monitor Serial
 - O buffer recebe até sete caracteres por linha; os caracteres adicionais são descartados. O menu e as mensagens das fases e do resultado também são enviados pelo monitor serial.
 
 O fio de segurança usa a interrupção externa **INT0**, no pino D2. Quando o fio é desconectado durante a partida, a interrupção registra o evento e o jogo termina com a explosão da bomba. O **Timer1** também usa uma interrupção periódica para acompanhar o tempo do jogo.
+
+O **Timer2** é usado pelo buzzer em D11. Quando o aviso está ativo, ele marca intervalos de 500 ms para alternar o buzzer entre ligado e desligado. O Timer2 é desligado quando o aviso termina.
 
 Para filtrar mau contato, a INT0 registra a abertura do fio e é desativada durante a verificação. O laço principal acompanha o nível do pino: se encontrar o fio conectado, cancela a verificação e reativa a INT0; se a leitura estiver em nível alto após 30 ms, confirma a remoção. A vitória é anunciada ao concluir as fases, sem aguardar uma verificação do fio que ainda esteja em andamento.
 
