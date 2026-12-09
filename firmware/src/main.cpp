@@ -242,13 +242,7 @@ void loop() {
     return;
   }
 
-  if (indiceFaseAtual >= quantidadeFases) { // verifica o fio antes da vitoria
-    ResultadoFio resultadoFio = finalizarMonitoramentoFio();
-    if (resultadoFio == FIO_AGUARDANDO) return;
-    if (resultadoFio == FIO_PUXADO) {
-      explodirPorFio();
-      return;
-    }
+  if (indiceFaseAtual >= quantidadeFases) {
     desligarBuzzer();
     finalizarJogo("Parabens! Voce concluiu o jogo.");
     return;
