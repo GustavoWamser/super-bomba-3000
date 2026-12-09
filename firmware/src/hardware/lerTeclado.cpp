@@ -14,13 +14,14 @@ const char teclas[4][4] = {
   {'*', '0', '#', 'D'}
 };
 
+// identifica uma nova tecla pressionada
 char lerTeclado(void) {
   static char ultimaTecla = '\0';
   char teclaPressionada = '\0';
   static char ultimaLeitura = '\0';
   static uint32_t tempoAnterior = 0;
 
-  for (int linha = 0; linha < 4; linha++) {
+  for (int linha = 0; linha < 4; linha++) { // verifica uma linha por vez
     clr_bit(PORTB, pinosLinhas[linha]);
     _delay_us(1);
 
@@ -43,7 +44,7 @@ char lerTeclado(void) {
 
     set_bit(PORTB, pinosLinhas[linha]);
   }
-  if (teclaPressionada != ultimaLeitura) {
+  if (teclaPressionada != ultimaLeitura) { // espera a leitura ficar estavel
     ultimaLeitura = teclaPressionada;
     tempoAnterior = tempoAtual();
     return '\0';
@@ -60,6 +61,7 @@ char lerTeclado(void) {
   return '\0';
 }
 
+// prepara o teclado para uso
 void configurarTeclado()  {
   // Definindo as linhas como saídas (Reg. DDRx = 1)
   set_bit(DDRB, PB4); // Pino 12 (PB4) - Linha 1

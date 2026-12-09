@@ -2,9 +2,15 @@
 #include "menu.h"
 #include "../hardware/lerTeclado.h"
 
-char menu(void) {
-  static bool telaExibida = false;
+static bool telaExibida = false;
 
+// prepara o menu para ser mostrado novamente
+void reiniciarMenu(void) {
+  telaExibida = false;
+}
+
+// mostra as dificuldades e recebe a escolha do jogador
+char menu(void) {
   if (!telaExibida) {
     Serial.println();
     Serial.println(F("=== SUPER BOMBA 3000 ==="));

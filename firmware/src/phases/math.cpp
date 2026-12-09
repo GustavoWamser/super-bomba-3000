@@ -1,10 +1,8 @@
 #include <Arduino.h>
 #include <avr/io.h>
-#include <util/delay.h>
 #include <stdlib.h>
 #include "../hardware/adc.h"
 #include "../hardware/lerTeclado.h"
-#include "../hardware/bits.h"
 #include "math.h"
 
 #define TOTAL_OPERACOES 10
@@ -28,37 +26,51 @@ const Operacao operacoes[TOTAL_OPERACOES] = {
   {"6 + 9 x 5 - 27 / 3", 42}
 };
 
+static uint8_t sorteadas[TOTAL_OPERACOES];
+static uint8_t acertos;
+static uint8_t indice;
+static uint32_t resposta;
+static uint8_t quantidade;
+static bool operacaoExibida;
 
-static uint8_t sorteiaOperacao(uint8_t sorteadas[]) {
-  uint8_t indice;
+// sorteia uma operacao ainda nao usada na fase
+static uint8_t sorteiaOperacao(void) {
+  uint8_t sorteada;
 
   do {
-    indice = rand() % TOTAL_OPERACOES;
-  } while (sorteadas[indice]);
+    sorteada = rand() % TOTAL_OPERACOES;
+  } while (sorteadas[sorteada]); // evita repetir operacoes na fase
 
-  sorteadas[indice] = 1;
-  return indice;
+  sorteadas[sorteada] = 1;
+  return sorteada;
 }
 
-StatusFase mathFase() {
-  static uint8_t sorteadas[TOTAL_OPERACOES] = {0};
-  static uint8_t numero = 0;
-  static uint8_t indice;
-  static uint32_t resposta = 0;
-  static uint8_t quantidade = 0;
-  static bool operacaoExibida = false;
+// prepara uma nova fase de matematica
+void iniciarMath(void) {
+  srand(meu_analogRead(0));
 
-  if (numero >= OPERACOES_POR_FASE) {
-    Serial.println(F("Passou de fase!"));
+  acertos = 0;
+  resposta = 0;
+  quantidade = 0;
+  operacaoExibida = false;
+
+  for (uint8_t i = 0; i < TOTAL_OPERACOES; i++) {
+    sorteadas[i] = 0;
+  }
+}
+
+// mostra as operacoes e confere as respostas
+StatusFase mathFase(void) {
+  if (acertos >= OPERACOES_POR_FASE) {
     return FASE_VENCEU;
   }
 
-  if (!operacaoExibida) {
-    indice = sorteiaOperacao(sorteadas);
+  if (!operacaoExibida) { // mostra uma nova operacao depois de um acerto
+    indice = sorteiaOperacao();
 
     Serial.println();
     Serial.print(F("Operacao "));
-    Serial.print(numero + 1);
+    Serial.print(acertos + 1);
     Serial.print(F("/"));
     Serial.println(OPERACOES_POR_FASE);
     Serial.println(F("Calcule:"));
@@ -73,22 +85,22 @@ StatusFase mathFase() {
   char tecla = lerTeclado();
 
   if (tecla >= '0' && tecla <= '9' && quantidade < 5) {
-    resposta = resposta * 10 + (tecla - '0');
+    resposta = resposta * 10 + (tecla - '0'); // acrescenta o numero digitado
     quantidade++;
     Serial.print(tecla);
-  } else if (tecla == '*' && quantidade > 0) {
+  } else if (tecla == '*' && quantidade > 0) { // apaga o ultimo numero
     resposta /= 10;
     quantidade--;
     Serial.print(F("\b \b"));
-  } else if (tecla == '#' && quantidade > 0) {
+  } else if (tecla == '#' && quantidade > 0) { // confirma a resposta
     Serial.println();
 
     if (resposta == operacoes[indice].resultado) {
       Serial.println(F("Acertou!"));
-      numero++;
+      acertos++;
       operacaoExibida = false;
 
-      if (numero >= OPERACOES_POR_FASE) {
+      if (acertos >= OPERACOES_POR_FASE) {
         Serial.println(F("Passou de fase!"));
         return FASE_VENCEU;
       }

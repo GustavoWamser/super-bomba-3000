@@ -20,6 +20,7 @@ static int8_t ultimaLeitura = -1;
 static int8_t botaoEstavel = -1;
 static uint32_t mudouEm = 0;
 
+// identifica o botao correspondente ao valor recebido
 static int8_t classificarFaixa(uint16_t leitura) {
   if (leitura >= REPOUSO_MIN) return FAIXA_REPOUSO;
 
@@ -31,6 +32,7 @@ static int8_t classificarFaixa(uint16_t leitura) {
   return FAIXA_INDEFINIDA;
 }
 
+// prepara os botoes para uso
 void configurarBotoes(void) {
   clr_bit(DDRC, PC1);
   set_bit(PORTC, PC1);
@@ -38,11 +40,12 @@ void configurarBotoes(void) {
 }
 
 
+// identifica um novo aperto depois de confirmar a leitura
 int8_t lerAperto(void) {
   int8_t leitura = classificarFaixa(meu_analogRead(1));
   uint32_t agora = tempoAtual();
 
-  if (leitura == FAIXA_INDEFINIDA) {
+  if (leitura == FAIXA_INDEFINIDA) { // valores fora das faixas reiniciam a espera
     ultimaLeitura = FAIXA_INDEFINIDA;
     mudouEm = agora;
     return -1;
@@ -54,7 +57,7 @@ int8_t lerAperto(void) {
     return -1;
   }
 
-  if (agora - mudouEm < TEMPO_DEBOUNCE) return -1;
+  if (agora - mudouEm < TEMPO_DEBOUNCE) return -1; // espera a leitura ficar estavel
   if (leitura == botaoEstavel) return -1;
 
   int8_t anterior = botaoEstavel;
@@ -64,6 +67,7 @@ int8_t lerAperto(void) {
   return -1;
 }
 
+// retorna o botao que permanece pressionado
 int8_t botaoAtual(void) {
   return botaoEstavel;
 }

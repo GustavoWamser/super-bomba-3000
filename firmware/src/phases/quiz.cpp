@@ -11,6 +11,11 @@
 #define TOTAL_PERGUNTAS 10
 #define PERGUNTAS_POR_RODADA 5
 
+static uint8_t ordem[TOTAL_PERGUNTAS];  // indices das perguntas, embaralhados
+static uint8_t numero = 0;  // quantas perguntas o jogador ja acertou
+static uint8_t indice;  // pergunta atual
+static bool perguntaExibida = false;
+
 struct PerguntaQuiz {
   const char *pais;
   const char *alternativaA;
@@ -33,29 +38,35 @@ const struct PerguntaQuiz perguntas[TOTAL_PERGUNTAS] = {
   {"Chile", "A) Valparaiso", "B) Santiago", "C) Concepcion", "D) Antofagasta", 'B'}
 };
 
-static uint8_t sorteiaPergunta(uint8_t sorteadas[]) {
-  uint8_t indice;
-  do {
-    indice = rand() % TOTAL_PERGUNTAS;
-  } while (sorteadas[indice]);
 
-  sorteadas[indice] = 1;
-  return indice;
+
+// aleatoriza as perguntas e prepara a fase
+void iniciarQuiz(void) {
+  for (uint8_t i = 0; i < TOTAL_PERGUNTAS; i++) {
+    ordem[i] = i;  // 0, 1, 2, ..., 9
+  }
+
+  for (uint8_t i = TOTAL_PERGUNTAS - 1; i > 0; i--) {  // embaralha (Fisher-Yates)
+    uint8_t j = rand() % (i + 1);
+    uint8_t temporario = ordem[i];
+    ordem[i] = ordem[j];
+    ordem[j] = temporario;
+  }
+
+  numero = 0;
+  perguntaExibida = false;
 }
 
-StatusFase quizFase() {
-  static uint8_t sorteadas[TOTAL_PERGUNTAS] = {0};
-  static uint8_t numero = 0;
-  static uint8_t indice;
-  static bool perguntaExibida = false;
 
+// mostra as perguntas e confere as respostas
+StatusFase quizFase() {
   if (numero >= PERGUNTAS_POR_RODADA) {
     Serial.println(F("Fase de capitais concluida!"));
     return FASE_VENCEU;
   }
 
-  if (!perguntaExibida) {
-    indice = sorteiaPergunta(sorteadas);
+  if (!perguntaExibida) { // mostra outra pergunta depois de um acerto
+    indice = ordem[numero];  // pega a proxima da lista embaralhada
     const PerguntaQuiz &pergunta = perguntas[indice];
 
     Serial.println();
@@ -77,7 +88,7 @@ StatusFase quizFase() {
 
   char resposta = lerTeclado();
 
-  if (resposta < 'A' || resposta > 'D') {
+  if (resposta < 'A' || resposta > 'D') { // espera uma alternativa valida
     return FASE_RODANDO;
   }
 

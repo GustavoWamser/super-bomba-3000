@@ -18,6 +18,12 @@ As fases são sorteadas e aparecem em ordem aleatória. Para vencer, é preciso 
 - Monitor Serial, com comunicação em 9600 baud;
 - Arduino IDE ou Arduino CLI;
 
+### Bibliotecas
+
+- **LiquidCrystal_I2C**: controla o display LCD conectado por I²C. É necessária uma implementação que forneça `LiquidCrystal_I2C.h`, o construtor com endereço, colunas e linhas e os métodos `init()`, `backlight()` e `noBacklight()`. A versão e o autor usados na montagem não foram identificados.
+- **Wire**: acompanha o núcleo Arduino e é usada na comunicação I²C do display.
+- **avr-libc**: fornece os recursos para acesso aos registradores, interrupções e proteção de dados compartilhados no ATmega328P.
+
 ### Ligações
 
 | Componente        | Conexão no componente | Pino do Arduino |
@@ -99,21 +105,33 @@ Quando um LED acender, pressione o botão correspondente em até 2 segundos. É 
 
 Cada erro faz o jogador perder uma vida e 10 segundos. Se as 3 vidas acabarem ou o tempo chegar a zero, a bomba explode e a partida termina.
 
+Depois de um erro em Matemática ou Capitais, os acertos e a pergunta atual são mantidos para uma nova tentativa. As demais fases são reiniciadas após um erro.
+
 O buzzer, conectado ao pino digital **D11**, emite avisos sonoros nos últimos 10 segundos e toca um alarme quando o jogador perde. O display mostra o tempo e as vidas restantes.
 
 Ao concluir todas as fases da dificuldade escolhida, o jogador vence. Depois do fim da partida, pressione uma tecla para voltar ao menu.
 
 ### Reset e interrupções
 
-Para encerrar a partida e voltar ao menu, envie `r` (ou `R`) pelo Monitor Serial. O comando desliga o buzzer e o display e reinicia o estado principal da partida.
+Para encerrar a partida e voltar ao menu, envie `r` (ou `R`) pelo Monitor Serial, seguido de fim de linha. O comando desliga o buzzer e o display e reinicia o estado principal da partida.
+
+### Comunicação serial
+
+- Velocidade: **9600 baud**.
+- Comando: `r` ou `R`, em uma linha terminada por CR, LF ou CR e LF, reinicia a partida e volta ao menu.
+- Uma linha não vazia diferente do comando recebe a resposta `Comando invalido`. Linhas vazias são ignoradas.
+- O buffer recebe até sete caracteres por linha; os caracteres adicionais são descartados. O menu e as mensagens das fases e do resultado também são enviados pelo monitor serial.
 
 O fio de segurança usa a interrupção externa **INT0**, no pino D2. Quando o fio é desconectado durante a partida, a interrupção registra o evento e o jogo termina com a explosão da bomba. O **Timer1** também usa uma interrupção periódica para acompanhar o tempo do jogo.
+
+Para filtrar mau contato, a INT0 registra a abertura do fio e é desativada durante a verificação. O laço principal acompanha o nível do pino: se encontrar o fio conectado, cancela a verificação e reativa a INT0; se a leitura estiver em nível alto após 30 ms, confirma a remoção. A vitória é anunciada ao concluir as fases, sem aguardar uma verificação do fio que ainda esteja em andamento.
 
 ## 4. Como compilar e executar
 
 ### Requisitos
 
 - Arduino IDE instalada no computador.
+- Biblioteca `LiquidCrystal_I2C` compatível instalada na Arduino IDE.
 - Arduino Uno ou placa compatível com o ATmega328P.
 - Cabo USB que permita transmissão de dados.
 - Componentes do jogo montados e conectados à placa.
@@ -122,10 +140,12 @@ O fio de segurança usa a interrupção externa **INT0**, no pino D2. Quando o f
 
 1. Abra a Arduino IDE e, nela, abra o arquivo `firmware/firmware.ino`.
 2. Em **Ferramentas → Placa**, selecione o modelo da sua placa.
-3. Clique em **Verificar** para compilar o projeto.
-4. Conecte o Arduino ao computador pelo cabo USB.
-5. Em **Ferramentas → Porta**, selecione a porta correspondente à placa.
-6. Clique em **Carregar** para enviar o programa ao Arduino.
-7. Abra o **Monitor Serial** e configure a velocidade para **9600 baud** para acompanhar o menu e as mensagens do jogo.
+3. Instale a biblioteca `LiquidCrystal_I2C` compatível pelo gerenciador de bibliotecas ou a partir da implementação utilizada na montagem.
+4. Clique em **Verificar** para compilar o projeto.
+5. Conecte o Arduino ao computador pelo cabo USB.
+6. Em **Ferramentas → Porta**, selecione a porta correspondente à placa.
+7. Clique em **Carregar** para enviar o programa ao Arduino.
+8. Abra o **Monitor Serial**, configure **9600 baud** e selecione uma opção que envie fim de linha para usar o comando de reinício.
 
 Após o envio, o programa ficará gravado na placa e será executado quando ela for ligada ou reiniciada.
+

@@ -22,6 +22,7 @@ static const uint8_t COLUNA_UNIDADE_SEGUNDOS = COLUNA_INICIO_TEMPO + 4;
 
 static LiquidCrystal_I2C lcd(ENDERECO_LCD, COLUNAS, LINHAS);
 
+// prepara a tela e a mantem desligada
 void configurarDisplay(void) {
     lcd.init();
     lcd.clear();
@@ -29,6 +30,7 @@ void configurarDisplay(void) {
     lcd.noBacklight();
 }
 
+// liga a tela e prepara a exibicao do jogo
 void ligarDisplayJogo(void) {
     lcd.clear();
     lcd.display();
@@ -41,12 +43,14 @@ void ligarDisplayJogo(void) {
     lcd.print(':');
 }
 
+// limpa e desliga a tela
 void desligarDisplay(void) {
     lcd.clear();
     lcd.noDisplay();
     lcd.noBacklight();
 }
 
+// mostra os minutos e segundos restantes
 static void escreverTempo(uint16_t segundosTotais) {
     uint8_t minutos = segundosTotais / 60;
     uint8_t segundosRestantes = segundosTotais % 60;
@@ -59,6 +63,7 @@ static void escreverTempo(uint16_t segundosTotais) {
     lcd.print(segundosRestantes % 10);
 }
 
+// mostra a quantidade de vidas restantes
 void atualizarVidasDisplay(uint8_t vidas) {
     for (uint8_t vida = 0; vida < TOTAL_VIDAS; vida++) {
         lcd.setCursor(COLUNA_PRIMEIRA_VIDA + vida, LINHA_VIDAS);
@@ -72,6 +77,7 @@ void atualizarVidasDisplay(uint8_t vidas) {
     }
 } 
 
+// atualiza o tempo restante na tela
 void atualizarTempoDisplay(uint16_t segundosTotais) {
     escreverTempo(segundosTotais);
 }

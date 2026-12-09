@@ -16,13 +16,13 @@ constexpr uint32_t TEMPO_LED_ACESO = 500;
 constexpr uint32_t TEMPO_LED_APAGADO = 250;
 constexpr uint32_t PAUSA_RODADA = 800;
 enum EstadoMemory {
-  MEMORY_PREPARANDO,
-  MEMORY_ACENDE_LED,
-  MEMORY_LED_ACESO,
-  MEMORY_LED_APAGADO,
-  MEMORY_ESPERA_BOTAO,
-  MEMORY_SEGURANDO,
-  MEMORY_PAUSA_RODADA
+  MEMORY_PREPARANDO, // espera antes de iniciar a rodada
+  MEMORY_ACENDE_LED, // mostra o proximo led da sequencia
+  MEMORY_LED_ACESO, // espera antes de apagar o led
+  MEMORY_LED_APAGADO, // espera antes de mostrar o proximo led
+  MEMORY_ESPERA_BOTAO, // espera o jogador pressionar um botao
+  MEMORY_SEGURANDO, // espera o jogador soltar o botao
+  MEMORY_PAUSA_RODADA // espera antes de iniciar a proxima rodada
 };
 
 EstadoMemory estado = MEMORY_PREPARANDO;
@@ -32,6 +32,7 @@ uint8_t posicao = 0;
 int8_t apertado = -1;
 uint32_t referenciaTempo = 0;
 
+// mostra a rodada atual da fase de memoria
 void imprimirRodada(void) {
   Serial.print(F("Rodada "));
   Serial.print(rodada);
@@ -41,6 +42,7 @@ void imprimirRodada(void) {
 
 }
 
+// gera nova sequencia para a fase de memoria
 void iniciarMemory(void) {
   apagarTodosLeds();
 
@@ -58,6 +60,7 @@ void iniciarMemory(void) {
   Serial.println(F("Fase Memory iniciando..."));
 }
 
+// mostra a sequencia e confere os botoes
 StatusFase memoryFase(void) {
   int8_t aperto = lerAperto();
   uint32_t agora = tempoAtual();
@@ -70,7 +73,7 @@ StatusFase memoryFase(void) {
       }
       break;
 
-    case MEMORY_ACENDE_LED:
+    case MEMORY_ACENDE_LED: // mostra um led por vez e faz uma pausa entre eles
       acenderLed(sequencia[posicao]);
       referenciaTempo = agora;
       estado = MEMORY_LED_ACESO;
@@ -87,17 +90,17 @@ StatusFase memoryFase(void) {
     case MEMORY_LED_APAGADO:
       if (agora - referenciaTempo >= TEMPO_LED_APAGADO) {
         posicao++;
-        if (posicao < rodada) {
+        if (posicao < rodada) { // continua mostrando a sequencia da rodada
           estado = MEMORY_ACENDE_LED;
         } else {
           posicao = 0;
           referenciaTempo = agora;
-          estado = MEMORY_ESPERA_BOTAO;
+          estado = MEMORY_ESPERA_BOTAO; // inicia a vez do jogador
         }
       }
       break;
 
-    case MEMORY_ESPERA_BOTAO:
+    case MEMORY_ESPERA_BOTAO: // depois da sequencia espera a resposta dentro do tempo
       if (aperto >= 0) {
         apertado = aperto;
         acenderLed(apertado);
@@ -109,7 +112,7 @@ StatusFase memoryFase(void) {
       }
       break;
 
-    case MEMORY_SEGURANDO:
+    case MEMORY_SEGURANDO: // confere a resposta quando o botao e solto
       if (botaoAtual() == -1) {
         apagarLed(apertado);
 
@@ -127,7 +130,7 @@ StatusFase memoryFase(void) {
           Serial.println(F("Fase Memory concluida!"));
           return FASE_VENCEU;
         } else {
-          rodada++;
+          rodada++; // a sequencia aumenta a cada rodada concluida
           posicao = 0;
           referenciaTempo = agora;
           estado = MEMORY_PAUSA_RODADA;
