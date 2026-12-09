@@ -7,7 +7,7 @@
                 <mxCell id="0_tit" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="Super Bomba 3000 - fluxograma completo do jogo" vertex="1">
                     <mxGeometry height="40" width="900" x="90" y="-40" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_B" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Configurar o hardware&lt;br&gt;(Serial, teclado, ADC, botões, LEDs e Timer1)" vertex="1">
+                <mxCell id="0_B" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Configurar Serial, teclado, ADC,&lt;br&gt;botões, buzzer, fio, LEDs, display e Timer1" vertex="1">
                     <mxGeometry height="60" width="300" x="180" y="100" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_C" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=18;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Mostrar o menu de dificuldade&lt;br&gt;no monitor serial" vertex="1">
@@ -40,7 +40,7 @@
                 <mxCell id="0_L" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="A fase atual já&lt;br&gt;foi iniciada?" vertex="1">
                     <mxGeometry height="110" width="220" x="220" y="1155" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_M" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Iniciar a fase atual&lt;br&gt;e zerar as variáveis dela" vertex="1">
+                <mxCell id="0_M" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Preparar a fase atual&lt;br&gt;Memória e Reflexo: contagem de 5 s" vertex="1">
                     <mxGeometry height="85" width="230" x="500" y="1167.5" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_Q1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="A fase atual&lt;br&gt;é o Reflexo?" vertex="1">
@@ -73,8 +73,8 @@
                 <mxCell id="0_cE" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="E" vertex="1">
                     <mxGeometry height="40" width="40" x="310" y="2000" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_P1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Perder 1 vida e 10 s&lt;br&gt;Reiniciar a fase" vertex="1">
-                    <mxGeometry height="60" width="220" x="220" y="2070" as="geometry"/>
+                <mxCell id="0_P1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Perder 1 vida e 10 s&lt;br&gt;Matemática e Capitais mantêm os acertos;&lt;br&gt;as demais fases reiniciam" vertex="1">
+                    <mxGeometry height="80" width="220" x="220" y="2070" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_S" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Acabaram as vidas&lt;br&gt;ou o tempo?" vertex="1">
                     <mxGeometry height="110" width="230" x="215" y="2170" as="geometry"/>
@@ -127,7 +127,7 @@
                 <mxCell id="0_c1b" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="1" vertex="1">
                     <mxGeometry height="40" width="40" x="1040" y="1010" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_lc" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="1 = volta para o menu&lt;br&gt;2 = volta para o começo do laço&lt;br&gt;D = derrota&lt;br&gt;V = vitória&lt;br&gt;R, Me, Q, Ma, L = começo de cada fase&lt;br&gt;E = a fase deu erro (você perdeu a fase)&lt;br&gt;A = a fase foi vencida" vertex="1">
+                <mxCell id="0_lc" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="1 = volta para o menu&lt;br&gt;2 = volta para o começo do laço&lt;br&gt;D = derrota&lt;br&gt;V = vitória&lt;br&gt;R, Me, C, Ma, L = começo de cada fase&lt;br&gt;E = erro na fase&lt;br&gt;A = fase concluída" vertex="1">
                     <mxGeometry height="150" width="400" x="3050" y="1252.5" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_R_hdr" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="Fase reflexo (R)" vertex="1">
@@ -148,7 +148,7 @@
                 <mxCell id="0_R_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Algum botão&lt;br&gt;foi apertado?" vertex="1">
                     <mxGeometry height="110" width="210" x="1515" y="300" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_R_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;br&gt;Passou 1 s desde &lt;br&gt;que o LED acendeu?&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+                <mxCell id="0_R_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Passaram 2 s desde&lt;br&gt;que o LED acendeu?" vertex="1">
                     <mxGeometry height="90" width="170" x="1795" y="310" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_R_c2b" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="2" vertex="1">
@@ -229,7 +229,7 @@
                 <mxCell id="0_Q_hdr" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="Fase das capitais (C)" vertex="1">
                     <mxGeometry height="32" width="540" x="2740" y="25" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_Q_in" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="Q" vertex="1">
+                <mxCell id="0_Q_in" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="C" vertex="1">
                     <mxGeometry height="40" width="40" x="2900" y="80" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_Q_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="A pergunta já&lt;br&gt;foi mostrada?" vertex="1">
@@ -354,7 +354,7 @@
                 <mxCell id="0_e3" edge="1" parent="1" source="0_D" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="0_E" value="">
                     <mxGeometry relative="1" x="-0.6" as="geometry"/>
                 </mxCell>
-                <mxCell id="0_e4" edge="1" parent="1" source="0_E" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="0_F" value="Sim">
+                <mxCell id="0_e4" edge="1" parent="1" source="0_E" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="novo_fio_inicial" value="Sim">
                     <mxGeometry relative="1" x="-0.6" as="geometry"/>
                 </mxCell>
                 <mxCell id="0_e5" edge="1" parent="1" source="0_F" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="0_G" value="">
@@ -670,13 +670,13 @@
                 <mxCell id="wGbgPP8OBvXhRnKWYD1S-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Legenda" vertex="1">
                     <mxGeometry height="30" width="120" x="3190" y="1210" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_t2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Configurar o Timer2&lt;br&gt;(som do buzzer)" vertex="1">
+                <mxCell id="n_t2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Timer2 é usado para&lt;br&gt;o aviso sonoro" vertex="1">
                     <mxGeometry height="60" width="220" x="520" y="100" as="geometry"/>
                 </mxCell>
                 <mxCell id="n_e1" edge="1" parent="1" source="n_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="0_C" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_hdr" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="Verificações e eventos a qualquer momento do jogo" vertex="1">
+                <mxCell id="n_hdr" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="Durante o jogo: tempo, fio, reinício e aviso sonoro" vertex="1">
                     <mxGeometry height="32" width="420" x="860" y="1120" as="geometry"/>
                 </mxCell>
                 <mxCell id="n_r0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="A cada volta do&lt;br&gt;laço principal" vertex="1">
@@ -685,7 +685,7 @@
                 <mxCell id="n_r1" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=18;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Ler o monitor serial" vertex="1">
                     <mxGeometry height="50" width="180" x="870" y="1250" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_r2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Chegou a&lt;br&gt;letra &#39;r&#39;?" vertex="1">
+                <mxCell id="n_r2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Chegou r ou R&lt;br&gt;com fim de linha?" vertex="1">
                     <mxGeometry height="100" width="200" x="860" y="1330" as="geometry"/>
                 </mxCell>
                 <mxCell id="n_r1c" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="1" vertex="1">
@@ -709,11 +709,11 @@
                 <mxCell id="n_f0" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" value="O jogador tira o fio" vertex="1">
                     <mxGeometry height="55" width="180" x="870" y="1570" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_f1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Gera uma interrupção&lt;br&gt;externa" vertex="1">
+                <mxCell id="n_f1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Interrupção registra o evento&lt;br&gt;e desativa a INT0" vertex="1">
                     <mxGeometry height="60" width="180" x="870" y="1655" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_f2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=18;fillColor=#e1d5e7;strokeColor=#9673a6;" value="A bomba explode" vertex="1">
-                    <mxGeometry height="50" width="180" x="870" y="1745" as="geometry"/>
+                <mxCell id="n_f2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Remoção confirmada&lt;br&gt;após 30 ms?" vertex="1">
+                    <mxGeometry height="70" width="180" x="870" y="1745" as="geometry"/>
                 </mxCell>
                 <mxCell id="n_fD" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="D" vertex="1">
                     <mxGeometry height="40" width="40" x="940" y="1825" as="geometry"/>
@@ -724,9 +724,17 @@
                 <mxCell id="n_e7" edge="1" parent="1" source="n_f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="n_f2" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="n_e8" edge="1" parent="1" source="n_f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="n_fD" value="">
+                <mxCell id="n_e8" edge="1" parent="1" source="n_f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;labelBackgroundColor=#ffffff;" target="n_fD" value="Sim">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
+
+                <mxCell id="novo_fio_inicial" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Fio conectado?" vertex="1"><mxGeometry x="520" y="390" width="180" height="90" as="geometry"/></mxCell>
+                <mxCell id="novo_fio_menu" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="1" vertex="1"><mxGeometry x="730" y="415" width="40" height="40" as="geometry"/></mxCell>
+                <mxCell id="novo_fio_sim" edge="1" parent="1" source="novo_fio_inicial" target="0_F" value="Sim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;"><mxGeometry relative="1" as="geometry"/></mxCell>
+                <mxCell id="novo_fio_nao" edge="1" parent="1" source="novo_fio_inicial" target="novo_fio_menu" value="Não" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;"><mxGeometry relative="1" as="geometry"/></mxCell>
+                <mxCell id="novo_fio_continuar" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="2" vertex="1"><mxGeometry x="1100" y="1750" width="40" height="40" as="geometry"/></mxCell>
+                <mxCell id="novo_fio_ruido" edge="1" parent="1" source="n_f2" target="novo_fio_continuar" value="Não" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;"><mxGeometry relative="1" as="geometry"/></mxCell>
+                <mxCell id="novo_alerta_sonoro" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=6;rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;fontSize=12;" value="O buzzer avisa nos últimos 10 segundos" vertex="1"><mxGeometry x="1060" y="1510" width="260" height="45" as="geometry"/></mxCell>
             </root>
         </mxGraphModel>
     </diagram>
